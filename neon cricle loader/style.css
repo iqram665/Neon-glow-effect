@@ -1,0 +1,48 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #2e021d; /* Background black pink*/
+}
+
+.loader {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, transparent, transparent 40%, #1091b1);
+    animation: animate 2s linear infinite; /* Rotation animation */
+}
+
+.loader::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    background: #111;
+    border-radius: 50%;
+}
+
+.loader::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent, transparent 40%, #1091b1);
+    border-radius: 50%;
+    filter: blur(30px); /* Neon glow effect */
+    animation: hue 2s linear infinite; /* Color change animation */
+}
+
+/* Rotation logic */
+@keyframes animate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Color change logic */
+@keyframes hue {
+    0% { filter: blur(30px) hue-rotate(0deg); }
+    100% { filter: blur(30px) hue-rotate(360deg); }
+}
